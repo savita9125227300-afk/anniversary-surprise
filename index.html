@@ -185,9 +185,11 @@ button {
   <p>Wishing Vishwas & Karishma happiness forever! ❤️</p>
 </div>
 
+ 
 <script>
-const SUPABASE_URL = "https://xopxxppljnuimbmtoebt.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_IwLLsUbYBbtHCUuvKvL8Mw_l-CqgmkN";
+const SUPABASE_URL = "PASTE_PROJECT_URL";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_PUBLISHABLE_KEY";
+
 const start = new Date("2026-12-10T00:00:00+05:30").getTime();
 const end = new Date("2026-12-11T00:00:00+05:30").getTime();
 
@@ -203,13 +205,15 @@ async function loadSurprise() {
       SUPABASE_URL + "/rest/v1/anniversary_surprise?select=title,message,secret_message,starts_at,expires_at&is_active=eq.true&order=created_at.desc&limit=1",
       {
         headers: {
-          apikey: SUPABASE_PUBLISHABLE_KEY,
-          Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY
+          apikey: SUPABASE_PUBLISHABLE_KEY
         }
       }
     );
 
-    if (!response.ok) throw new Error("Supabase connection failed");
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error("API Error " + response.status + ": " + errorText);
+    }
 
     const rows = await response.json();
     const now = Date.now();
@@ -219,7 +223,9 @@ async function loadSurprise() {
       new Date(row.expires_at).getTime() > now
     );
 
-    if (!data) throw new Error("Surprise is not available yet");
+    if (!data) {
+      throw new Error("No active anniversary message found.");
+    }
 
     document.querySelector("#surprise h1").textContent = data.title;
     document.querySelector("#letter p").textContent = data.message;
@@ -229,15 +235,12 @@ async function loadSurprise() {
     updatePage();
 
   } catch (error) {
-    console.log(error.message);
-    setTimeout(() => {
-      isLoading = false;
-      updatePage();
-    }, 15000);
-    return;
+    console.error("Anniversary Error:", error);
+    document.getElementById("countdown").textContent =
+      "Surprise loading failed. Please try again.";
+  } finally {
+    isLoading = false;
   }
-
-  isLoading = false;
 }
 
 function updatePage() {
@@ -263,16 +266,18 @@ function updatePage() {
       days + "d " + hours + "h " + minutes + "m " + seconds + "s";
 
   } else if (now < end) {
-    if (isLoaded) {
+    waiting.classList.remove("hidden");
+    surprise.classList.add("hidden");
+    expired.classList.add("hidden");
+
+    if (!isLoaded) {
+      countdown.textContent = isLoading
+        ? "Opening your surprise... ❤️"
+        : "Connecting to your surprise...";
+      loadSurprise();
+    } else {
       waiting.classList.add("hidden");
       surprise.classList.remove("hidden");
-      expired.classList.add("hidden");
-    } else {
-      waiting.classList.remove("hidden");
-      surprise.classList.add("hidden");
-      expired.classList.add("hidden");
-      countdown.textContent = "Opening your surprise... ❤️";
-      loadSurprise();
     }
 
   } else {
@@ -288,6 +293,4 @@ function openLetter() {
 
 updatePage();
 setInterval(updatePage, 1000);
-</script>    
-</body>
-</html>
+</script>
