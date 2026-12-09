@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Special Surprise ❤️</title>
+<title>Happy 1st Anniversary ❤️</title>
 
 <style>
 * {
@@ -15,89 +15,221 @@
 
 body {
   min-height: 100vh;
-  background: #080808;
+  background: radial-gradient(circle at top, #32101c, #080808 65%);
   color: white;
   font-family: Georgia, serif;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
-  overflow: hidden;
   padding: 20px;
 }
 
 .card {
-  max-width: 430px;
   width: 100%;
+  max-width: 480px;
   padding: 35px 22px;
-  border: 1px solid #72202c;
-  border-radius: 20px;
-  box-shadow: 0 0 35px #68132155;
+  border: 1px solid #a52b49;
+  border-radius: 22px;
+  background: #160b10dd;
+  box-shadow: 0 0 35px #b51d4933;
 }
 
 .rose {
-  font-size: 65px;
-  margin-bottom: 20px;
+  font-size: 55px;
   animation: float 2s infinite ease-in-out;
 }
 
 h1 {
-  color: #ff5269;
-  font-size: 32px;
-  margin-bottom: 15px;
+  color: #ff6684;
+  font-size: 30px;
+  margin: 18px 0;
+}
+
+h2 {
+  color: #ffd1dc;
+  font-size: 22px;
 }
 
 p {
-  color: #ddd;
+  color: #eee;
   line-height: 1.8;
-  margin: 15px 0 25px;
+  margin: 18px 0;
 }
 
 button {
-  background: linear-gradient(90deg,#8d1028,#e33b55);
+  background: linear-gradient(90deg,#9d1639,#ed496b);
   color: white;
   border: none;
   padding: 15px 28px;
   border-radius: 30px;
   font-size: 16px;
   cursor: pointer;
+  margin-top: 15px;
+}
+
+.gift {
+  font-size: 85px;
+  margin: 25px 0;
+  animation: float 2s infinite ease-in-out;
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid #a52b49;
+  border-radius: 15px;
+  background: #250e18;
+  line-height: 1.9;
+  color: #ffe6ec;
+}
+
+.signature {
+  text-align: right;
+  color: #ff8da6;
+  margin-top: 22px;
 }
 
 .small {
-  margin-top: 25px;
   font-size: 12px;
   color: #aaa;
+  margin-top: 25px;
+}
+
+#countdown {
+  color: #ffd0da;
+  font-size: 22px;
+  margin: 20px 0;
 }
 
 @keyframes float {
   50% { transform: translateY(-12px); }
+}
+
+.hidden {
+  display: none;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="card" id="waiting">
   <div class="rose">🌹</div>
+  <h1>A Special Surprise</h1>
+  <h2>For Vishwas & Karishma</h2>
+  <p>Your anniversary surprise is waiting to begin!</p>
+  <p>Opening in:</p>
+  <div id="countdown">Loading...</div>
+  <div class="small">A LITTLE GIFT FROM YOUR LOVING FAMILY ❤️</div>
+</div>
 
-  <h1>Something Special</h1>
-
-  <h2>For Bhaiya & Bhabhi</h2>
+<div class="card hidden" id="surprise">
+  <div class="rose">🌹</div>
+  <h1>Happy 1st Anniversary!</h1>
+  <h2>Vishwas & Karishma ❤️</h2>
 
   <p>
-    A beautiful surprise is waiting for you both.
-    Made with love and lots of happiness.
+    One beautiful year, countless memories,
+    and a lifetime of togetherness ahead.
   </p>
 
-  <button onclick="alert('Your special surprise is coming soon! ❤️')">
-    OPEN YOUR SURPRISE ❤️
-  </button>
+  <div class="gift">🎁</div>
 
-  <div class="small">
-    A LITTLE GIFT FROM YOUR LOVING FAMILY
+  <p>A little surprise made with love for you both.</p>
+
+  <button onclick="openLetter()">OPEN YOUR GIFT ❤️</button>
+
+  <div class="letter" id="letter">
+    <h2>Dear Vishwas & Karishma,</h2>
+
+    <p>
+      Happy 1st Anniversary! ❤️
+      <br><br>
+      One beautiful year, countless memories,
+      and a lifetime of togetherness ahead.
+      May your love continue to grow stronger
+      with every passing day.
+      <br><br>
+      May your journey always be filled with
+      happiness, laughter, understanding,
+      and endless blessings.
+      <br><br>
+      You both make a wonderful couple, and
+      I wish you a lifetime of beautiful moments
+      together.
+      <br><br>
+      Keep smiling, keep loving, and stay
+      together forever!
+    </p>
+
+    <div class="signature">
+      With Lots of Love,<br>
+      Your Younger Brother,<br>
+      <strong>Devid ❤️</strong>
+    </div>
   </div>
+
+  <div class="small">MADE WITH LOVE ❤️</div>
 </div>
+
+<div class="card hidden" id="expired">
+  <div class="rose">🌹</div>
+  <h1>Surprise Time Has Ended</h1>
+  <p>
+    This special anniversary surprise
+    has now come to an end.
+  </p>
+  <p>Wishing Vishwas & Karishma happiness forever! ❤️</p>
+</div>
+
+<script>
+const start = new Date("2026-12-10T00:00:00+05:30").getTime();
+const end = new Date("2026-12-11T00:00:00+05:30").getTime();
+
+function updatePage() {
+  const now = Date.now();
+
+  const waiting = document.getElementById("waiting");
+  const surprise = document.getElementById("surprise");
+  const expired = document.getElementById("expired");
+  const countdown = document.getElementById("countdown");
+
+  if (now < start) {
+    waiting.classList.remove("hidden");
+    surprise.classList.add("hidden");
+    expired.classList.add("hidden");
+
+    const distance = start - now;
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance % 86400000) / 3600000);
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+
+    countdown.textContent =
+      days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+
+  } else if (now < end) {
+    waiting.classList.add("hidden");
+    surprise.classList.remove("hidden");
+    expired.classList.add("hidden");
+
+  } else {
+    waiting.classList.add("hidden");
+    surprise.classList.add("hidden");
+    expired.classList.remove("hidden");
+  }
+}
+
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+updatePage();
+setInterval(updatePage, 1000);
+</script>
 
 </body>
 </html>
-
