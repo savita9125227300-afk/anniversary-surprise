@@ -234,11 +234,12 @@ async function loadSurprise() {
     isLoaded = true;
     updatePage();
 
-  } catch (error) {
-    console.error("Anniversary Error:", error);
-    document.getElementById("countdown").textContent =
-      "Surprise loading failed. Please try again.";
-  } finally {
+   } catch (error) {
+  console.error("Anniversary Error:", error);
+
+  document.getElementById("countdown").textContent =
+    "ERROR: " + error.message;
+} finally {
     isLoading = false;
   }
 }
